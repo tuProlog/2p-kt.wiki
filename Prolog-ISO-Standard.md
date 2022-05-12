@@ -1,0 +1,2 @@
+- [Prolog The Standard Reference Manual.pdf](https://github.com/tuProlog/2p-kt/files/8676369/Prolog_The_Standard._Reference_Manual.pdf)
+    * documentation of standard Prolog predicates starts at page 50 (section 5.3) 
