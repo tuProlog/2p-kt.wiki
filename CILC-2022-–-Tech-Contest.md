@@ -14,9 +14,32 @@ Finally, 2P-Kt aims at widening its support to cover increasingly many aspects o
 It does so by enforcing modularity and by easing reusability and extensibility.
 In this way, developers may support novel LP facilities by building upon the previous ones constructed so far.
 
+## Theory
+
+2P-Kt is deeply rooted in LP, a programming paradigm based on [Computational Logic](https://doi.org/10.1007/978-3-642-76274-1). In LP, programs are typically theories (a.k.a. knowledge bases, KB), i.e. collections of sentences in logical form, expressing facts and rules about some domain, typically in the form of [Horn clauses](https://core.ac.uk/download/pdf/82190596.pdf), i.e.:
+```
+H :- B_1, ..., B_n
+```
+where both `H` and `B_i` are atomic formulæ, and the whole sentence is read declaratively as logical implication (right-to-left). 
+If `n = 0`, the clause is called a fact, a rule otherwise. 
+An atomic formula is an expression of the form `P(t_1, ..., t_m)` where `P` is a `m`-ary predicate (`m >= 0`), and `t_j` are terms.
+Terms are the most general sort of data structure in LP languages. 
+They can be constant (either numbers or atoms/strings), variables, or recursive elements named structures. Structures are used to represent clauses, lists, sets, or other sorts of expressions.
+
+Logic solvers exploit KB to answer users' queries via some inference procedure and resolution strategy. 
+For instance, [Prolog](https://doi.org/10.1017/S1471068422000102) interpreters exploit a deductive procedure rooted into the [SLD resolution principle](https://doi.org/10.1145/321978.321991) with [negation as failure](https://doi.org/10.1007/978-1-4684-3384-5_11), and a depth-first strategy. 
+Yet, other options exist like, e.g., [abductive](https://doi.org/10.1016/S0743-1066(97)00026-5), [inductive](http://dx.doi.org/10.1016/0743-1066(94)90035-3), [probabilistic](https://doi.org/10.1007/s10994-015-5494-z) inference. 
+Each of them represents a particular reification of a logic solver.
+
+A common mechanism in LP is the [Martelli and Montanari's unification algorithm](https://doi.org/10.1145/357162.357169) for constructing a most general unifier (MGU) among any two terms. 
+Provided that a MGU exists, its subsequent application to the terms, makes them syntactically equal. 
+This is a basic brick in virtually all LP algorithms, regardless of the particular inference rule.
+
+Summarising, LP leverages several mechanisms – terms and clauses representation, knowledge base storage, unification, resolution, etc. –, which constitute the basis of any logic solver. Subsets of these mechanisms may be useful per se. 2P-Kt makes LP mechanisms individually available, while easing the construction of novel mechanisms on top of the existing ones.
+
 ## Functionalities
 
-It currently supports basic knowledge-representation (via logic terms and Horn clauses) and -manipulation (via substitutions, unification, indexing, etc.), as well as inference (e.g. deductive, concurrent, or probabilistic).
+2P-Kt currently supports basic knowledge-representation (via logic terms and Horn clauses) and -manipulation (via substitutions, unification, indexing, etc.), as well as inference (e.g. deductive, concurrent, or probabilistic).
 
 As shown in the [project map](https://github.com/tuProlog/2p-kt/raw/master/.img/project-map.png), 2P-Kt currently focuses on supporting knowledge representation and automatic reasoning through logic programming, by featuring:
 
